@@ -1,4 +1,4 @@
-# Antigravity 中文版 - 安装脚本
+﻿# Antigravity 中文版 - 安装脚本
 # 作用：检查环境 -> 找到 Antigravity -> 在桌面创建「Antigravity-中文版」快捷方式
 
 $ErrorActionPreference = 'Stop'

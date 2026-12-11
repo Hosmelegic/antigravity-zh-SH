@@ -134,6 +134,7 @@ antigravity-zh/
 ```bat
 node tools/dump-visible.js 9333   :: 抓当前屏幕可见的英文
 node tools/dump-strings.js 9333   :: 抓所有文本节点
+node tools/extract-skill-descriptions.js --prefixes   :: 提取技能描述（命令面板里的长文案）
 ```
 
 ## 常见问题

@@ -4,6 +4,12 @@
 
 **不改安装目录里的任何一个字节**——通过 Chromium 官方的调试协议在运行时替换界面文本，关掉即还原，应用更新不受影响。
 
+> **相关链接**
+> [Antigravity 官网](https://antigravity.google) ·
+> [官方文档](https://antigravity.google/docs) ·
+> [下载](https://antigravity.google/download) ·
+> [服务条款](https://antigravity.google/terms)
+
 ![主界面](assets/screenshot-main.png)
 
 <details>

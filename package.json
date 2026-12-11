@@ -1,5 +1,5 @@
 {
-  "name": "antigravity-zh",
+  "name": "antigravity-zh-sh",
   "version": "1.0.0",
   "private": true,
   "description": "Simplified Chinese UI for Google Antigravity desktop app via runtime DOM injection (no file patching)",

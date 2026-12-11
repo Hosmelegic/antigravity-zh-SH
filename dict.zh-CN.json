@@ -743,5 +743,10 @@
   "Create a useful initial Notion project home with tasks, docs, and meeting notes, then work": "创建实用的 Notion 项目主页（任务、文档、会议记录），再在其上继续推进。",
   "Set up Notion so your agents can remember your preferences, find your work, and pick up where": "配置 Notion，让你的代理记住偏好、找到你的工作，并从上次中断处继续。",
   "Converts Notion product or technical specs into implementation plans, linked tasks, and": "把 Notion 中的产品或技术规格转成实施计划、关联任务与排期。",
-  "Produces evidence-based weekly project or team updates by comparing reporting periods, tasks,": "通过对比各报告周期的任务与数据，产出有据可依的项目或团队周报。"
+  "Produces evidence-based weekly project or team updates by comparing reporting periods, tasks,": "通过对比各报告周期的任务与数据，产出有据可依的项目或团队周报。",
+  "Manual Order": "手动排序",
+  "Last Prompt": "最近提问",
+  "Title": "标题",
+  "Created At": "创建时间",
+  "Date Created": "创建日期"
 }

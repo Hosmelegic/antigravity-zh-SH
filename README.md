@@ -229,6 +229,15 @@ node tools/extract-skill-descriptions.js --prefixes   :: 提取技能描述（�
 **会不会影响账号安全 / 有封号风险**
 本项目不读取凭据、不修改网络请求、不绕过任何服务端校验，只在本机替换显示文本。但它确实以调试模式启动应用，属于非官方用法，请自行评估。
 
+## 作者
+
+| | |
+|---|---|
+| 作者 | Hosmelegic |
+| GitHub | [@Hosmelegic](https://github.com/Hosmelegic) |
+| 邮箱 | [275441382@qq.com](mailto:275441382@qq.com) |
+
+欢迎提 Issue 反馈翻译遗漏或功能问题；想一起完善词表的话，直接看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 ## 免责声明
 
 本项目为非官方社区项目，与 Google 无关。`assets/icon.ico` 基于 Antigravity 原图标叠加 CN 角标，仅用于标识本工具；Antigravity 及相关商标归 Google 所有。使用本项目造成的任何问题由使用者自行承担，请遵守 [Google Antigravity 服务条款](https://antigravity.google/terms)。

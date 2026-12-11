@@ -4,6 +4,7 @@
   "private": true,
   "description": "Simplified Chinese UI for Google Antigravity desktop app via runtime DOM injection (no file patching)",
   "keywords": ["antigravity", "chinese", "localization", "i18n", "electron", "cdp"],
+  "author": "Hosmelegic <275441382@qq.com>",
   "license": "MIT",
   "engines": {
     "node": ">=18"

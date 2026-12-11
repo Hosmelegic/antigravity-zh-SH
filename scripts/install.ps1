@@ -40,11 +40,18 @@ if (-not $app) {
 }
 Write-Ok "已找到: $app"
 
-# 3) 图标
-$icon = Join-Path $root 'assets\icon.ico'
-if (-not (Test-Path $icon)) {
-  Write-Warn '缺少 assets\icon.ico，快捷方式将使用默认图标。'
-  $icon = $app
+# 3) 图标：复制到固定目录，避免移动仓库或路径变化导致图标失效
+$iconSrc = Join-Path $root 'assets\icon.ico'
+$icon = $app
+if (Test-Path $iconSrc) {
+  Write-Step '部署图标 ...'
+  $iconDir = Join-Path $env:LOCALAPPDATA 'Antigravity-zh'
+  New-Item -ItemType Directory -Path $iconDir -Force | Out-Null
+  $icon = Join-Path $iconDir 'antigravity-zh.ico'
+  Copy-Item $iconSrc $icon -Force
+  Write-Ok "已部署: $icon"
+} else {
+  Write-Warn '缺少 assets\icon.ico，快捷方式将使用应用默认图标。'
 }
 
 # 4) 创建桌面快捷方式
@@ -71,7 +78,9 @@ Write-Ok "已创建: $lnkPath"
 
 # 5) 刷新图标缓存（失败不影响使用）
 try {
-  Start-Process (Join-Path $env:SystemRoot 'System32\ie4uinit.exe') -ArgumentList '-show' -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue
+  $ie4uinit = Join-Path $env:SystemRoot 'System32\ie4uinit.exe'
+  Start-Process $ie4uinit -ArgumentList '-show' -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue
+  Start-Process $ie4uinit -ArgumentList '-ClearIconCache' -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue
 } catch { }
 
 Write-Host ""

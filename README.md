@@ -152,7 +152,7 @@ node tools/dump-strings.js 9333   :: 抓所有文本节点
 
 ## 免责声明
 
-本项目为非官方社区项目，与 Google 无关。使用造成的任何问题由使用者自行承担。请遵守 [Google Antigravity 服务条款](https://antigravity.google/terms)。
+本项目为非官方社区项目，与 Google 无关。`assets/icon.ico` 基于 Antigravity 原图标叠加 CN 角标，仅用于标识本工具；Antigravity 及相关商标归 Google 所有。使用本项目造成的任何问题由使用者自行承担，请遵守 [Google Antigravity 服务条款](https://antigravity.google/terms)。
 
 ## License
 

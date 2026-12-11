@@ -1,0 +1,15 @@
+# 依赖
+node_modules/
+
+# 运行时产物
+injector.pid
+*.log
+
+# 工具生成的中间文件
+tools/_*.json
+tools/_*.txt
+
+# 系统
+Thumbs.db
+.DS_Store
+desktop.ini

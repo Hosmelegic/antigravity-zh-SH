@@ -1,0 +1,9 @@
+# 统一换行符，避免跨平台贡献时把 .bat/.vbs 改坏
+* text=auto eol=lf
+*.bat text eol=crlf
+*.vbs text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制
+*.ico binary
+*.png binary

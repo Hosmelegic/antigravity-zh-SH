@@ -1,0 +1,20 @@
+{
+  "name": "antigravity-zh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simplified Chinese UI for Google Antigravity desktop app via runtime DOM injection (no file patching)",
+  "keywords": ["antigravity", "chinese", "localization", "i18n", "electron", "cdp"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node launcher.js",
+    "start:ask": "node launcher.js --ask",
+    "stop": "node stop.js",
+    "test": "node test-dict.js",
+    "dict:normalize": "node tools/normalize-dict.js dict.zh-CN.json",
+    "dict:dump": "node tools/dump-visible.js 9333",
+    "dict:push": "node tools/push-dict.js 9333"
+  }
+}

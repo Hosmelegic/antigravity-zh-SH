@@ -134,7 +134,7 @@ Get-CimInstance Win32_Process -Filter "name='Antigravity.exe'" | Select-Object C
 ## 安装
 
 ```bat
-git clone https://github.com/<your-name>/antigravity-zh-SH.git
+git clone https://github.com/Hosmelegic/antigravity-zh-SH.git
 cd antigravity-zh-SH
 双击 install.bat
 ```

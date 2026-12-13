@@ -282,6 +282,36 @@ function buildTranslator(dict) {
     }
   }
 
+  // 拆分句的整句替换：句子被 <a>/<b> 拆成多段时，只重排文本节点，绝不删除元素
+  function applySplitSentence(el) {
+    if (!el || el.nodeType !== 1) return;
+    if (!/^(P|DIV|SPAN|LI|LABEL|TD)$/.test(el.tagName)) return;
+    const kidCount = el.children ? el.children.length : 0;
+    if (kidCount === 0 || kidCount > 4) return;
+    const txt = (el.textContent || '').trim();
+    if (txt.length < 20 || txt.length > 240) return;
+    if (el.querySelector && el.querySelector('button,input,textarea,svg,img,code,pre,select')) return;
+    const out = lookup(txt);
+    if (!out || out === txt) return;
+
+    const tNodes = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    let n = w.currentNode;
+    while (n) {
+      if ((n.nodeValue || '').trim()) tNodes.push(n);
+      n = w.nextNode();
+    }
+    if (tNodes.length < 2) return;
+
+    for (let i = 1; i < tNodes.length; i++) {
+      if (!store.has(tNodes[i])) store.set(tNodes[i], tNodes[i].nodeValue);
+      tNodes[i].nodeValue = '';
+    }
+    const first = tNodes[0];
+    if (!store.has(first)) store.set(first, first.nodeValue);
+    first.nodeValue = out;
+  }
+
   function walk(root) {
     if (!root) return;
     if (root.nodeType === 3) { applyText(root); return; }
@@ -289,6 +319,7 @@ function buildTranslator(dict) {
     if (root.nodeType === 1) {
       if (SKIP_TAGS.has(root.tagName)) return;
       applyAttrs(root);
+      applySplitSentence(root);
     }
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
       acceptNode(n) {
@@ -299,7 +330,7 @@ function buildTranslator(dict) {
     let n = walker.currentNode;
     while (n) {
       if (n.nodeType === 3) applyText(n);
-      else if (n.nodeType === 1) applyAttrs(n);
+      else if (n.nodeType === 1) { applyAttrs(n); applySplitSentence(n); }
       n = walker.nextNode();
     }
   }

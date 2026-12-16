@@ -753,5 +753,10 @@
   "Last Prompt": "最近提问",
   "Title": "标题",
   "Created At": "创建时间",
-  "Date Created": "创建日期"
+  "Date Created": "创建日期",
+  "Pin This Conversation": "置顶此对话",
+  "Pin Entire Project": "置顶整个项目",
+  "Mark Unread": "标记为未读",
+  "Pin Project": "置顶项目",
+  "Pin This Project": "置顶此项目"
 }

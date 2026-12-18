@@ -16,8 +16,21 @@
 
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 const PORT = Number(process.env.AGY_DEBUG_PORT || 9222);
+const LOG_FILE = path.join(__dirname, 'injector.log');
+const log = (...a) => {
+  const line = `[${new Date().toISOString()}] ` + a.join(' ');
+  console.log(line);
+  try { fs.appendFileSync(LOG_FILE, line + '\n'); } catch { /* 写不了日志不致命 */ }
+};
+function appIsRunning() {
+  try {
+    const r = spawnSync('tasklist', ['/FI', 'IMAGENAME eq Antigravity.exe', '/NH'], { encoding: 'utf8' });
+    return /Antigravity\.exe/i.test(r.stdout || '');
+  } catch { return false; }
+}
 
 // ---------- 词表 ----------
 function loadDict() {
@@ -462,12 +475,13 @@ async function main() {
   let announced = false;
   let firstScan = false;
   let missCount = 0;
+  let totalMiss = 0;
   const startedAt = Date.now();
 
   async function tick() {
     // 兜底：启动后 2 分钟内始终连不上界面，就不再傻等，直接退出
     if (!announced && Date.now() - startedAt > 120000) {
-      console.log('两分钟内没有连接到 Antigravity 界面，注入器退出。');
+      log('两分钟内没有连接到 Antigravity 界面，注入器退出。');
       process.exit(0);
     }
     let targets;
@@ -475,13 +489,19 @@ async function main() {
       targets = await listTargets();
       lastError = '';
       missCount = 0;
+      totalMiss = 0;
     } catch (e) {
       lastError = e.message;
       missCount += 1;
-      // 应用已关闭：注入器自动退出，避免留下孤儿进程
+      totalMiss += 1;
+      // 端口暂时不通：只要应用还在运行就继续等（应用重启后可以自动恢复）
       if (announced && missCount > 15) {
-        console.log('Antigravity 已关闭，注入器退出。');
-        process.exit(0);
+        if (appIsRunning() && totalMiss < 300) {
+          missCount = 0;
+        } else {
+          log('Antigravity 已关闭或调试端口长期不可用，注入器退出。');
+          process.exit(0);
+        }
       }
       return;
     }
@@ -578,7 +598,15 @@ async function main() {
     }
   }, 12000);
 
-  process.on('SIGINT', () => { clearInterval(iv); process.exit(0); });
+  process.on('SIGINT', () => { log('收到 SIGINT，退出'); clearInterval(iv); process.exit(0); });
+  process.on('SIGTERM', () => { log('收到 SIGTERM，退出'); clearInterval(iv); process.exit(0); });
+  process.on('SIGHUP', () => { log('收到 SIGHUP，退出'); clearInterval(iv); process.exit(0); });
+  process.on('uncaughtException', e => { log('未捕获异常: ' + (e && e.stack || e)); });
+  process.on('unhandledRejection', e => { log('未处理的 Promise 拒绝: ' + (e && e.stack || e)); });
+
+  try {
+    fs.writeFileSync(path.join(__dirname, 'injector.pid'), String(process.pid), 'utf8');
+  } catch { /* 无妨 */ }
 }
 
 if (require.main === module) {

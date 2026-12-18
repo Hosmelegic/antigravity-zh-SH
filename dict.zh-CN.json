@@ -758,5 +758,17 @@
   "Pin Entire Project": "置顶整个项目",
   "Mark Unread": "标记为未读",
   "Pin Project": "置顶项目",
-  "Pin This Project": "置顶此项目"
+  "Pin This Project": "置顶此项目",
+  "Preview": "预览",
+  "Raw": "原文",
+  "Copy Content": "复制内容",
+  "Download File": "下载文件",
+  "Copy Path": "复制路径",
+  "Export as PDF": "导出为 PDF",
+  "Show in File Explorer": "在文件资源管理器中显示",
+  "View Diff": "查看差异",
+  "Switch to RTL text direction": "切换到从右到左（RTL）文字方向",
+  "Refresh": "刷新",
+  "Toggle sidebar": "切换侧边栏",
+  "Comment (C)": "评论 (C)"
 }

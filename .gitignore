@@ -3,6 +3,7 @@ node_modules/
 
 # 运行时产物
 injector.pid
+injector.log
 *.log
 
 # 工具生成的中间文件

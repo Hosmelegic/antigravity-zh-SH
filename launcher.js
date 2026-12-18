@@ -147,23 +147,18 @@ async function main() {
   log('端口就绪: ' + (version.Browser || '(未提供)'));
   log('');
 
-  const injector = spawn(process.execPath, [path.join(DIR, 'injector.js')], {
-    stdio: 'inherit',
-    env: { ...process.env, AGY_DEBUG_PORT: String(port) }
-  });
-
+  // 通过 wscript 以无窗口方式启动注入器，让它在独立进程中运行，
+  // 不挂在当前控制台/进程树下，launcher 退出后也不会被连带关闭。
+  const vbs = path.join(DIR, 'run-injector.vbs');
   try {
-    fs.writeFileSync(PID_FILE, String(injector.pid), 'utf8');
-  } catch { /* 无妨 */ }
-
-  return new Promise(resolve => {
-    injector.on('exit', code => {
-      try { fs.unlinkSync(PID_FILE); } catch { /* 无妨 */ }
-      log('');
-      log('注入进程已退出（代码 ' + code + '）。');
-      resolve(0);
-    });
-  });
+    const helper = spawn('wscript.exe', [vbs, String(port)], { detached: true, stdio: 'ignore' });
+    helper.unref();
+  } catch (e) {
+    log('启动注入器失败: ' + e.message);
+    return 1;
+  }
+  log('已请求启动注入器（端口 ' + port + '），本窗口可以关闭。');
+  return 0;
 }
 
 if (require.main === module) {

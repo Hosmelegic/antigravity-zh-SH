@@ -18,10 +18,15 @@ const path = require('path');
 const APP = path.join(process.env.LOCALAPPDATA || '', 'Programs', 'antigravity', 'Antigravity.exe');
 const DIR = __dirname;
 const PID_FILE = path.join(DIR, 'injector.pid');
+const LAUNCH_LOG = path.join(DIR, 'launcher.log');
 const CANDIDATE_PORTS = [9333, 9411, 9527, 10222, 15555, 16333];
 const ASK = process.argv.includes('--ask');
 
-const log = (...a) => console.log(...a);
+const log = (...a) => {
+  const line = `[${new Date().toISOString()}] ` + a.join(' ');
+  console.log(line);
+  try { fs.appendFileSync(LAUNCH_LOG, line + '\n'); } catch { /* 无妨 */ }
+};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function portFree(port) {
@@ -137,28 +142,33 @@ async function main() {
   child.unref();
 
   log('等待界面就绪 ...');
-  const version = await waitPort(port, 45000);
+  const version = await waitPort(port, 90000);
   if (!version) {
-    log('[错误] 45 秒内没有检测到端口 ' + port + '。');
+    log('[错误] 90 秒内没有检测到端口 ' + port + '。');
     log('       请到托盘彻底退出 Antigravity 后重试。');
     return 1;
   }
 
   log('端口就绪: ' + (version.Browser || '(未提供)'));
-  log('');
 
-  // 通过 wscript 以无窗口方式启动注入器，让它在独立进程中运行，
-  // 不挂在当前控制台/进程树下，launcher 退出后也不会被连带关闭。
-  const vbs = path.join(DIR, 'run-injector.vbs');
+  const injector = spawn(process.execPath, [path.join(DIR, 'injector.js')], {
+    stdio: 'inherit',
+    env: { ...process.env, AGY_DEBUG_PORT: String(port) }
+  });
+
   try {
-    const helper = spawn('wscript.exe', [vbs, String(port)], { detached: true, stdio: 'ignore' });
-    helper.unref();
-  } catch (e) {
-    log('启动注入器失败: ' + e.message);
-    return 1;
-  }
-  log('已请求启动注入器（端口 ' + port + '），本窗口可以关闭。');
-  return 0;
+    fs.writeFileSync(PID_FILE, String(injector.pid), 'utf8');
+  } catch { /* 无妨 */ }
+
+  log('注入器已启动（PID ' + injector.pid + '）');
+
+  return new Promise(resolve => {
+    injector.on('exit', code => {
+      try { fs.unlinkSync(PID_FILE); } catch { /* 无妨 */ }
+      log('注入进程已退出（代码 ' + code + '）。');
+      resolve(0);
+    });
+  });
 }
 
 if (require.main === module) {
